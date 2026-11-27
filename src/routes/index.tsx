@@ -64,7 +64,11 @@ function Contagem() {
           quantidades?: Record<string, number>;
         };
         setResponsavel(typeof rascunho.responsavel === "string" ? rascunho.responsavel : "");
-        setDataContagem(typeof rascunho.dataContagem === "string" ? rascunho.dataContagem : hoje);
+        setDataContagem(
+          typeof rascunho.dataContagem === "string"
+            ? rascunho.dataContagem
+            : new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" }),
+        );
         setObservacoes(typeof rascunho.observacoes === "string" ? rascunho.observacoes : "");
         setQuantidades(
           rascunho.quantidades && typeof rascunho.quantidades === "object"
@@ -88,6 +92,7 @@ function Contagem() {
     if (!rascunhoCarregado) return;
     const temConteudo =
       responsavel.trim() !== "" ||
+      dataContagem !== hoje ||
       observacoes.trim() !== "" ||
       Object.keys(quantidades).length > 0;
     try {
@@ -106,7 +111,7 @@ function Contagem() {
       setErroRascunho("Não foi possível salvar neste navegador. Não feche a página até resolver.");
       setStatusRascunho("Falha ao salvar rascunho");
     }
-  }, [rascunhoCarregado, responsavel, dataContagem, observacoes, quantidades]);
+  }, [rascunhoCarregado, responsavel, dataContagem, hoje, observacoes, quantidades]);
 
   const insumos = data?.insumos ?? [];
   const filtrados = useMemo(() => {
