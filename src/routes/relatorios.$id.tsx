@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -20,6 +21,8 @@ export const Route = createFileRoute("/relatorios/$id")({
         property: "og:description",
         content: "Veja os insumos lançados nesta contagem e edite se necessário.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: DetalheRelatorio,
@@ -101,38 +104,38 @@ function DetalheRelatorio() {
           )}
         </div>
         {relatorio && !relatorio.excluido && !editando && (
-          <button
+          <Button variant="ghost"
             onClick={() => setPerguntar(true)}
-            className="shrink-0 rounded-xl border border-border bg-card px-4 py-2 text-sm font-bold"
+            className="shrink-0 rounded-lg border border-border bg-card px-4 py-2 text-sm font-bold"
           >
             Editar
-          </button>
+          </Button>
         )}
         {editando && (
-          <button
+          <Button variant="ghost"
             disabled={mutation.isPending || !responsavel.trim()}
             onClick={() => mutation.mutate()}
-            className="shrink-0 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground disabled:opacity-40"
+            className="shrink-0 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground disabled:opacity-40"
           >
             {mutation.isPending ? "Salvando…" : "Salvar"}
-          </button>
+          </Button>
         )}
       </header>
 
       {isLoading && <p className="mt-6 text-sm text-muted-foreground">Carregando…</p>}
       {error && (
-        <p className="mt-6 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm">
+        <p className="mt-6 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm">
           {(error as Error).message}
         </p>
       )}
 
       {relatorio?.excluido && (
-        <p className="mt-4 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm font-semibold text-destructive">
+        <p className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm font-semibold text-destructive">
           Relatório excluído — os valores foram removidos da planilha base.
         </p>
       )}
       {relatorio?.editado && !relatorio.excluido && (
-        <p className="mt-4 rounded-xl border border-accent/40 bg-accent/10 p-3 text-sm">
+        <p className="mt-4 rounded-lg border border-accent/40 bg-accent/10 p-3 text-sm">
           Editado por {relatorio.editadoPor || relatorio.responsavel} em{" "}
           {formatarDataHora(relatorio.editadoEm)}
         </p>
@@ -140,7 +143,7 @@ function DetalheRelatorio() {
 
       {editando ? (
         <>
-          <section className="mt-4 space-y-3 rounded-2xl border border-border bg-card p-4">
+          <section className="mt-4 space-y-3 rounded-lg border border-border bg-card p-4">
             <label className="block">
               <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Responsável
@@ -148,7 +151,7 @@ function DetalheRelatorio() {
               <input
                 value={responsavel}
                 onChange={(e) => setResponsavel(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-input bg-secondary px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
+                className="mt-1 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
               />
             </label>
             <label className="block">
@@ -159,7 +162,7 @@ function DetalheRelatorio() {
                 value={observacoes}
                 onChange={(e) => setObservacoes(e.target.value)}
                 rows={2}
-                className="mt-1 w-full resize-none rounded-xl border border-input bg-secondary px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
+                className="mt-1 w-full resize-none rounded-lg border border-input bg-secondary px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
               />
             </label>
           </section>
@@ -168,10 +171,10 @@ function DetalheRelatorio() {
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar insumo…"
-            className="mt-4 w-full rounded-xl border border-input bg-secondary px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
+            className="mt-4 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
           />
 
-          <ul className="mt-4 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          <ul className="mt-4 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
             {filtrados.map((insumo) => (
               <li key={insumo.row} className="flex items-center justify-between gap-3 px-3 py-2">
                 <span className="text-sm font-medium">
@@ -198,21 +201,21 @@ function DetalheRelatorio() {
           {mutation.error && (
             <p className="mt-3 text-sm text-destructive">{(mutation.error as Error).message}</p>
           )}
-          <button
+          <Button variant="ghost"
             onClick={() => setEditando(false)}
-            className="mt-4 w-full rounded-xl border border-border px-4 py-3 text-sm font-semibold"
+            className="mt-4 w-full rounded-lg border border-border px-4 py-3 text-sm font-semibold"
           >
             Cancelar edição
-          </button>
+          </Button>
         </>
       ) : (
         <>
           {relatorio?.observacoes && (
-            <p className="mt-4 rounded-2xl border border-border bg-card p-4 text-sm">
+            <p className="mt-4 rounded-lg border border-border bg-card p-4 text-sm">
               <span className="text-muted-foreground">Observações:</span> {relatorio.observacoes}
             </p>
           )}
-          <ul className="mt-4 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          <ul className="mt-4 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
             {(data?.itens ?? []).map((item, i) => (
               <li
                 key={`${item.row}-${i}`}
@@ -226,7 +229,7 @@ function DetalheRelatorio() {
                     </span>
                   )}
                 </span>
-                <span className="text-base font-bold text-accent">
+                <span className="text-base font-bold text-accent-foreground">
                   {formatarQuantidade(item.quantidade)}
                 </span>
               </li>
@@ -239,29 +242,29 @@ function DetalheRelatorio() {
       )}
 
       {perguntar && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-5">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-overlay/60 p-4">
+          <div className="w-full max-w-sm rounded-lg border border-border bg-card p-5">
             <h2 className="text-lg font-bold">Editar este relatório?</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Ele será reaberto para edição. Ao salvar, a planilha base é atualizada e o relatório
               fica marcado como editado, com responsável e data.
             </p>
             <div className="mt-5 flex gap-2">
-              <button
+              <Button variant="ghost"
                 onClick={() => setPerguntar(false)}
-                className="flex-1 rounded-xl border border-border px-4 py-3 text-sm font-semibold"
+                className="flex-1 rounded-lg border border-border px-4 py-3 text-sm font-semibold"
               >
                 Não
-              </button>
-              <button
+              </Button>
+              <Button variant="ghost"
                 onClick={() => {
                   setEditando(true);
                   setPerguntar(false);
                 }}
-                className="flex-1 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground"
+                className="flex-1 rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground"
               >
                 Sim, editar
-              </button>
+              </Button>
             </div>
           </div>
         </div>

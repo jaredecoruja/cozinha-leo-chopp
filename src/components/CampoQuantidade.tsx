@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
 export function CampoQuantidade({
@@ -14,7 +15,7 @@ export function CampoQuantidade({
 
   return (
     <div className="flex shrink-0 items-center gap-1">
-      <button
+      <Button variant="ghost"
         type="button"
         aria-label="Diminuir"
         disabled={disabled}
@@ -25,7 +26,7 @@ export function CampoQuantidade({
         className="size-9 rounded-lg border border-primary bg-primary text-lg font-bold text-primary-foreground disabled:opacity-40"
       >
         −
-      </button>
+      </Button>
       <input
         inputMode="decimal"
         disabled={disabled}
@@ -41,7 +42,7 @@ export function CampoQuantidade({
         placeholder="—"
         className="w-16 rounded-lg border border-input bg-secondary py-2 text-center text-base outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
       />
-      <button
+      <Button variant="ghost"
         type="button"
         aria-label="Aumentar"
         disabled={disabled}
@@ -52,7 +53,7 @@ export function CampoQuantidade({
         className="size-9 rounded-lg border border-primary bg-primary text-lg font-bold text-primary-foreground disabled:opacity-40"
       >
         +
-      </button>
+      </Button>
     </div>
   );
 }

@@ -1,3 +1,6 @@
+import { KittyAccent } from "@/components/KittyAccent";
+import { ClipboardList, Heart, Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -20,6 +23,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Contagem rápida de insumos com envio automático para a planilha.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Contagem,
@@ -158,23 +163,26 @@ function Contagem() {
   return (
     <main className="mx-auto w-full max-w-2xl px-4 pb-32 pt-6">
       <header className="flex items-center justify-between gap-3">
-        <div>
+        <div className="flex min-w-0 items-center gap-3">
+          <KittyAccent />
+          <div className="min-w-0">
           <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
             Cozinha Leo Chopp
           </h1>
           <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Contagem de insumos
           </p>
+          </div>
         </div>
         <Link
           to="/relatorios"
-          className="shrink-0 rounded-xl border border-black bg-black px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-neutral-800"
+          className="inline-flex items-center gap-2 shrink-0 rounded-lg border border-primary bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
-          Relatórios
+          <ClipboardList className="size-4" /> Relatórios
         </Link>
       </header>
 
-      <section className="mt-6 space-y-3 rounded-2xl border border-border bg-card p-4">
+      <section className="mt-6 space-y-3 border-b border-border pb-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto]">
           <label className="block">
             <span className="text-xs font-semibold uppercase tracking-wide text-foreground">
@@ -184,7 +192,7 @@ function Contagem() {
               value={responsavel}
               onChange={(e) => setResponsavel(e.target.value)}
               placeholder="Seu nome"
-              className="mt-1 w-full rounded-xl border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
             />
           </label>
           <label className="block">
@@ -195,7 +203,7 @@ function Contagem() {
               type="date"
               value={dataContagem}
               onChange={(e) => setDataContagem(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none focus:ring-2 focus:ring-ring"
             />
           </label>
         </div>
@@ -208,7 +216,7 @@ function Contagem() {
             onChange={(e) => setObservacoes(e.target.value)}
             rows={2}
             placeholder="Opcional"
-            className="mt-1 w-full resize-none rounded-xl border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+            className="mt-1 w-full resize-none rounded-lg border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
           />
         </label>
       </section>
@@ -217,12 +225,12 @@ function Contagem() {
         value={busca}
         onChange={(e) => setBusca(e.target.value)}
         placeholder="Buscar insumo…"
-        className="mt-4 w-full rounded-xl border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+        className="mt-4 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
       />
 
       {isLoading && <p className="mt-6 text-sm text-muted-foreground">Carregando insumos…</p>}
       {error && (
-        <p className="mt-6 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm text-foreground">
+        <p className="mt-6 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-foreground">
           Não foi possível ler a planilha: {(error as Error).message}
         </p>
       )}
@@ -233,19 +241,19 @@ function Contagem() {
           const lancadosGrupo = itens.filter((i) => quantidades[i.row] !== undefined).length;
           return (
             <section key={grupo}>
-              <button
+              <Button variant="ghost"
                 type="button"
                 aria-expanded={aberto}
                 onClick={() => setRecolhidos((a) => ({ ...a, [grupo]: aberto }))}
-                className="sticky top-0 z-10 -mx-4 flex w-[calc(100%+2rem)] items-center gap-2 border-y border-black bg-black px-4 py-3 text-left text-sm font-bold uppercase tracking-[0.12em] text-white shadow-sm transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                className="kitty-group sticky top-0 z-10 flex w-full items-center gap-2 border-y border-primary bg-primary px-4 py-3 text-left text-sm font-bold uppercase tracking-[0.12em] text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
               >
                 <span className={`text-xs transition-transform ${aberto ? "rotate-90" : ""}`}>▶</span>
-                <span className="min-w-0">{grupo}</span>
-                <span className="ml-auto shrink-0 text-xs font-semibold normal-case tracking-normal text-white">
+                <Heart className="size-4 shrink-0" /><span className="min-w-0">{grupo}</span>
+                <span className="ml-auto shrink-0 text-xs font-semibold normal-case tracking-normal text-primary-foreground">
                   {lancadosGrupo > 0 ? `${lancadosGrupo} lançado(s) · ` : ""}
                   {itens.length} itens
                 </span>
-              </button>
+              </Button>
               {aberto && (
                 <ul className="divide-y divide-border overflow-hidden rounded-b-2xl border-x border-b border-border bg-card">
                   {itens.map((insumo) => (
@@ -275,7 +283,7 @@ function Contagem() {
       </div>
 
       <div className="mt-8 flex justify-end">
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => {
             setPedirChaveAdm(true);
@@ -285,12 +293,12 @@ function Contagem() {
           className="rounded-full border border-border bg-card px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-muted-foreground shadow-sm transition-colors hover:bg-secondary"
         >
           ADM
-        </button>
+        </Button>
       </div>
 
       {pedirChaveAdm && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-5">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-overlay/60 p-4">
+          <div className="w-full max-w-sm rounded-lg border border-border bg-card p-5">
             <h2 className="text-lg font-bold">Acesso ADM</h2>
             <p className="mt-1 text-sm text-muted-foreground">Informe a chave de acesso.</p>
             <input
@@ -306,29 +314,29 @@ function Contagem() {
                   navigate({ to: "/relatorios" });
                 }
               }}
-              className="mt-3 w-full rounded-xl border border-input bg-secondary px-3 py-3 text-center text-lg tracking-[0.5em] outline-none focus:ring-2 focus:ring-ring"
+              className="mt-3 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-center text-lg tracking-[0.5em] outline-none focus:ring-2 focus:ring-ring"
             />
             {erroChaveAdm && <p className="mt-2 text-sm text-destructive">{erroChaveAdm}</p>}
             <div className="mt-4 flex gap-2">
-              <button
+              <Button variant="ghost"
                 onClick={() => {
                   setPedirChaveAdm(false);
                   setChaveAdm("");
                 }}
-                className="flex-1 rounded-xl border border-border px-4 py-3 text-sm font-semibold"
+                className="flex-1 rounded-lg border border-border px-4 py-3 text-sm font-semibold"
               >
                 Cancelar
-              </button>
-              <button
+              </Button>
+              <Button variant="ghost"
                 onClick={() => {
                   if (chaveAdm !== "0000") return setErroChaveAdm("Chave inválida.");
                   sessionStorage.setItem("cozinha-leo-chopp-acesso-adm", "1");
                   navigate({ to: "/relatorios" });
                 }}
-                className="flex-1 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground"
+                className="flex-1 rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground"
               >
                 Entrar
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -345,13 +353,13 @@ function Contagem() {
           <span className="text-sm font-medium text-foreground">
             {lancados.length} {lancados.length === 1 ? "item" : "itens"}
           </span>
-          <button
+          <Button variant="ghost"
             disabled={mutation.isPending || !responsavel.trim() || lancados.length === 0}
             onClick={() => mutation.mutate()}
-            className="ml-auto rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-40"
+            className="ml-auto rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-40"
           >
-            {mutation.isPending ? "Enviando…" : "Enviar contagem"}
-          </button>
+            <Send className="size-4" />{mutation.isPending ? "Enviando…" : "Enviar contagem"}
+          </Button>
         </div>
         {mutation.error && (
           <p className="mx-auto mt-2 max-w-2xl text-sm text-destructive">
