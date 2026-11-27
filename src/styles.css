@@ -63,7 +63,7 @@
   --overlay: oklch(0.25 0.04 350);
   --ribbon: oklch(0.93 0.055 355);
   --wallpaper-image: url("/__l5e/assets-v1/4b645bdc-43ef-4678-b0ab-3101f8f318de/kitty-sweets-pattern.png");
-  --wallpaper-veil: color-mix(in oklab, var(--background) 28%, transparent);
+  --wallpaper-veil: color-mix(in oklab, var(--background) 62%, transparent);
   --shadow-soft: 0 3px 12px color-mix(in oklab, var(--primary) 9%, transparent);
   --background: oklch(0.98 0.014 355);
   --foreground: oklch(0.29 0.045 350);
@@ -189,6 +189,29 @@
 .kitty-bow::after { right: 0; border-radius: 10px 5px 5px 10px; transform: rotate(12deg); }
 .kitty-group { border-radius: 8px 8px 0 0; }
 .kitty-group + ul > li:nth-child(even) { background: var(--secondary); }
+
+/* Superfícies fechadas: o fundo decorado nunca fica atrás de texto. */
+.painel-texto {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--shadow-soft);
+}
+.link-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.link-voltar:hover { background-color: var(--secondary); color: var(--foreground); }
 @media (max-width: 480px) {
   main > header { flex-wrap: wrap; }
   main > header > div { max-width: 100%; }

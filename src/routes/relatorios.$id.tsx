@@ -93,7 +93,7 @@ function DetalheRelatorio() {
     <main className="mx-auto w-full max-w-2xl px-4 pb-32 pt-6">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <Link to="/relatorios" className="text-sm text-muted-foreground">
+          <Link to="/relatorios" className="link-voltar">
             ← Relatórios
           </Link>
           <h1 className="mt-1 truncate text-2xl font-extrabold tracking-tight">
@@ -151,7 +151,7 @@ function DetalheRelatorio() {
               <input
                 value={responsavel}
                 onChange={(e) => setResponsavel(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
+                className="mt-1 w-full rounded-lg border border-input bg-card px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
               />
             </label>
             <label className="block">
@@ -162,17 +162,19 @@ function DetalheRelatorio() {
                 value={observacoes}
                 onChange={(e) => setObservacoes(e.target.value)}
                 rows={2}
-                className="mt-1 w-full resize-none rounded-lg border border-input bg-secondary px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
+                className="mt-1 w-full resize-none rounded-lg border border-input bg-card px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
               />
             </label>
           </section>
 
-          <input
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar insumo…"
-            className="mt-4 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
-          />
+          <div className="painel-texto mt-4 p-3">
+            <input
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              placeholder="Buscar insumo…"
+              className="w-full rounded-lg border border-input bg-card px-3 py-3 text-base outline-none focus:ring-2 focus:ring-ring"
+            />
+          </div>
 
           <ul className="mt-4 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
             {filtrados.map((insumo) => (

@@ -182,7 +182,7 @@ function Contagem() {
         </Link>
       </header>
 
-      <section className="mt-6 space-y-3 border-b border-border pb-5">
+      <section className="painel-texto mt-6 space-y-3">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto]">
           <label className="block">
             <span className="text-xs font-semibold uppercase tracking-wide text-foreground">
@@ -192,7 +192,7 @@ function Contagem() {
               value={responsavel}
               onChange={(e) => setResponsavel(e.target.value)}
               placeholder="Seu nome"
-              className="mt-1 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full rounded-lg border border-input bg-card px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
             />
           </label>
           <label className="block">
@@ -203,7 +203,7 @@ function Contagem() {
               type="date"
               value={dataContagem}
               onChange={(e) => setDataContagem(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1 w-full rounded-lg border border-input bg-card px-3 py-3 text-base text-foreground outline-none focus:ring-2 focus:ring-ring"
             />
           </label>
         </div>
@@ -216,17 +216,19 @@ function Contagem() {
             onChange={(e) => setObservacoes(e.target.value)}
             rows={2}
             placeholder="Opcional"
-            className="mt-1 w-full resize-none rounded-lg border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+            className="mt-1 w-full resize-none rounded-lg border border-input bg-card px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
           />
         </label>
       </section>
 
-      <input
-        value={busca}
-        onChange={(e) => setBusca(e.target.value)}
-        placeholder="Buscar insumo…"
-        className="mt-4 w-full rounded-lg border border-input bg-secondary px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
-      />
+      <div className="painel-texto mt-4 p-3">
+        <input
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Buscar insumo…"
+          className="w-full rounded-lg border border-input bg-card px-3 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+        />
+      </div>
 
       {isLoading && <p className="mt-6 text-sm text-muted-foreground">Carregando insumos…</p>}
       {error && (

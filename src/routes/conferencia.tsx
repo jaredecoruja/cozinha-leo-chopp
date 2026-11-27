@@ -90,7 +90,7 @@ function Conferencia() {
   return (
     <main className="mx-auto w-full max-w-4xl px-3 py-4 sm:px-5">
       <header className="mb-5 flex items-center justify-between gap-3">
-        <Link to="/relatorios" className="shrink-0 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">
+        <Link to="/relatorios" className="link-voltar shrink-0">
           ← Voltar
         </Link>
         <div className="min-w-0 text-center">

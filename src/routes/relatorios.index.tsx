@@ -68,7 +68,7 @@ function ListaRelatorios() {
         <div className="min-w-0">
           <Link
             to="/"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground"
+            className="link-voltar"
           >
             ← Voltar ao início
           </Link>
