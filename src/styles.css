@@ -62,6 +62,8 @@
   --success-foreground: oklch(1 0 0);
   --overlay: oklch(0.25 0.04 350);
   --ribbon: oklch(0.93 0.055 355);
+  --wallpaper-image: url("/__l5e/assets-v1/4b645bdc-43ef-4678-b0ab-3101f8f318de/kitty-sweets-pattern.png");
+  --wallpaper-veil: color-mix(in oklab, var(--background) 28%, transparent);
   --shadow-soft: 0 3px 12px color-mix(in oklab, var(--primary) 9%, transparent);
   --background: oklch(0.98 0.014 355);
   --foreground: oklch(0.29 0.045 350);
@@ -139,6 +141,10 @@
 
   body {
     background-color: var(--color-background);
+    background-image: linear-gradient(var(--wallpaper-veil), var(--wallpaper-veil)), var(--wallpaper-image);
+    background-size: auto, 440px 440px;
+    background-repeat: repeat;
+    min-height: 100vh;
     color: var(--color-foreground);
   }
 }
