@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { criarRelatorio, getInsumos } from "@/lib/contagem.functions";
 import { CampoQuantidade } from "@/components/CampoQuantidade";
 import { normalizar } from "@/lib/texto";
@@ -25,6 +25,8 @@ export const Route = createFileRoute("/")({
   component: Contagem,
 });
 
+const CHAVE_RASCUNHO_CONTAGEM = "cozinha-leo-chopp-rascunho-contagem-v1";
+
 function Contagem() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -46,6 +48,65 @@ function Contagem() {
   const [pedirChaveAdm, setPedirChaveAdm] = useState(false);
   const [chaveAdm, setChaveAdm] = useState("");
   const [erroChaveAdm, setErroChaveAdm] = useState<string | null>(null);
+  const [rascunhoCarregado, setRascunhoCarregado] = useState(false);
+  const [statusRascunho, setStatusRascunho] = useState("Recuperando rascunho…");
+  const [erroRascunho, setErroRascunho] = useState<string | null>(null);
+
+  // Recupera a última contagem ainda não enviada antes de habilitar o salvamento automático.
+  useEffect(() => {
+    try {
+      const salvo = localStorage.getItem(CHAVE_RASCUNHO_CONTAGEM);
+      if (salvo) {
+        const rascunho = JSON.parse(salvo) as {
+          responsavel?: string;
+          dataContagem?: string;
+          observacoes?: string;
+          quantidades?: Record<string, number>;
+        };
+        setResponsavel(typeof rascunho.responsavel === "string" ? rascunho.responsavel : "");
+        setDataContagem(typeof rascunho.dataContagem === "string" ? rascunho.dataContagem : hoje);
+        setObservacoes(typeof rascunho.observacoes === "string" ? rascunho.observacoes : "");
+        setQuantidades(
+          rascunho.quantidades && typeof rascunho.quantidades === "object"
+            ? rascunho.quantidades
+            : {},
+        );
+        setStatusRascunho("Rascunho recuperado");
+      } else {
+        setStatusRascunho("Salvamento automático ativo");
+      }
+    } catch {
+      setErroRascunho("Não foi possível recuperar o rascunho salvo neste navegador.");
+      setStatusRascunho("Falha ao recuperar rascunho");
+    } finally {
+      setRascunhoCarregado(true);
+    }
+  }, []);
+
+  // Grava cada alteração no próprio dispositivo, sem depender do botão Enviar.
+  useEffect(() => {
+    if (!rascunhoCarregado) return;
+    const temConteudo =
+      responsavel.trim() !== "" ||
+      observacoes.trim() !== "" ||
+      Object.keys(quantidades).length > 0;
+    try {
+      if (temConteudo) {
+        localStorage.setItem(
+          CHAVE_RASCUNHO_CONTAGEM,
+          JSON.stringify({ responsavel, dataContagem, observacoes, quantidades }),
+        );
+        setStatusRascunho("Rascunho salvo automaticamente");
+      } else {
+        localStorage.removeItem(CHAVE_RASCUNHO_CONTAGEM);
+        setStatusRascunho("Salvamento automático ativo");
+      }
+      setErroRascunho(null);
+    } catch {
+      setErroRascunho("Não foi possível salvar neste navegador. Não feche a página até resolver.");
+      setStatusRascunho("Falha ao salvar rascunho");
+    }
+  }, [rascunhoCarregado, responsavel, dataContagem, observacoes, quantidades]);
 
   const insumos = data?.insumos ?? [];
   const filtrados = useMemo(() => {
@@ -80,7 +141,10 @@ function Contagem() {
       }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["relatorios"] });
+      localStorage.removeItem(CHAVE_RASCUNHO_CONTAGEM);
       setQuantidades({});
+      setResponsavel("");
+      setDataContagem(hoje);
       setObservacoes("");
       navigate({ to: "/relatorios" });
     },
@@ -266,6 +330,12 @@ function Contagem() {
       )}
 
       <div className="fixed inset-x-0 bottom-0 border-t border-border bg-background/95 px-4 py-3 backdrop-blur">
+        <div className="mx-auto mb-2 max-w-2xl">
+          <p className="text-[11px] font-medium text-muted-foreground" role="status" aria-live="polite">
+            {statusRascunho}
+          </p>
+          {erroRascunho && <p className="mt-1 text-xs text-destructive">{erroRascunho}</p>}
+        </div>
         <div className="mx-auto flex max-w-2xl items-center gap-3">
           <span className="text-sm font-medium text-foreground">
             {lancados.length} {lancados.length === 1 ? "item" : "itens"}
