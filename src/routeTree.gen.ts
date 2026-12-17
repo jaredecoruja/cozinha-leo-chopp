@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ConferenciaRouteImport } from './routes/conferencia'
+import { Route as ContagemRouteImport } from './routes/contagem'
+import { Route as UtensiliosRouteImport } from './routes/utensilios'
 import { Route as RelatoriosIndexRouteImport } from './routes/relatorios.index'
 import { Route as RelatoriosIdRouteImport } from './routes/relatorios.$id'
 
@@ -22,6 +24,16 @@ const IndexRoute = IndexRouteImport.update({
 const ConferenciaRoute = ConferenciaRouteImport.update({
   id: '/conferencia',
   path: '/conferencia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContagemRoute = ContagemRouteImport.update({
+  id: '/contagem',
+  path: '/contagem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UtensiliosRoute = UtensiliosRouteImport.update({
+  id: '/utensilios',
+  path: '/utensilios',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RelatoriosIndexRoute = RelatoriosIndexRouteImport.update({
@@ -38,12 +50,16 @@ const RelatoriosIdRoute = RelatoriosIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/conferencia': typeof ConferenciaRoute
+  '/contagem': typeof ContagemRoute
+  '/utensilios': typeof UtensiliosRoute
   '/relatorios/$id': typeof RelatoriosIdRoute
   '/relatorios/': typeof RelatoriosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/conferencia': typeof ConferenciaRoute
+  '/contagem': typeof ContagemRoute
+  '/utensilios': typeof UtensiliosRoute
   '/relatorios/$id': typeof RelatoriosIdRoute
   '/relatorios': typeof RelatoriosIndexRoute
 }
@@ -51,20 +67,43 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/conferencia': typeof ConferenciaRoute
+  '/contagem': typeof ContagemRoute
+  '/utensilios': typeof UtensiliosRoute
   '/relatorios/$id': typeof RelatoriosIdRoute
   '/relatorios/': typeof RelatoriosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/conferencia' | '/relatorios/$id' | '/relatorios/'
+  fullPaths:
+    | '/'
+    | '/conferencia'
+    | '/contagem'
+    | '/utensilios'
+    | '/relatorios/$id'
+    | '/relatorios/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/conferencia' | '/relatorios/$id' | '/relatorios'
-  id: '__root__' | '/' | '/conferencia' | '/relatorios/$id' | '/relatorios/'
+  to:
+    | '/'
+    | '/conferencia'
+    | '/contagem'
+    | '/utensilios'
+    | '/relatorios/$id'
+    | '/relatorios'
+  id:
+    | '__root__'
+    | '/'
+    | '/conferencia'
+    | '/contagem'
+    | '/utensilios'
+    | '/relatorios/$id'
+    | '/relatorios/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ConferenciaRoute: typeof ConferenciaRoute
+  ContagemRoute: typeof ContagemRoute
+  UtensiliosRoute: typeof UtensiliosRoute
   RelatoriosIdRoute: typeof RelatoriosIdRoute
   RelatoriosIndexRoute: typeof RelatoriosIndexRoute
 }
@@ -83,6 +122,20 @@ declare module '@tanstack/react-router' {
       path: '/conferencia'
       fullPath: '/conferencia'
       preLoaderRoute: typeof ConferenciaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contagem': {
+      id: '/contagem'
+      path: '/contagem'
+      fullPath: '/contagem'
+      preLoaderRoute: typeof ContagemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/utensilios': {
+      id: '/utensilios'
+      path: '/utensilios'
+      fullPath: '/utensilios'
+      preLoaderRoute: typeof UtensiliosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/relatorios/': {
@@ -105,6 +158,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ConferenciaRoute: ConferenciaRoute,
+  ContagemRoute: ContagemRoute,
+  UtensiliosRoute: UtensiliosRoute,
   RelatoriosIdRoute: RelatoriosIdRoute,
   RelatoriosIndexRoute: RelatoriosIndexRoute,
 }

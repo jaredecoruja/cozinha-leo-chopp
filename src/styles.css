@@ -212,6 +212,7 @@
   transition: background-color 160ms ease, color 160ms ease;
 }
 .link-voltar:hover { background-color: var(--secondary); color: var(--foreground); }
+.inicio-cozinha { height: calc(100dvh - 48px); }
 @media (max-width: 480px) {
   main > header { flex-wrap: wrap; }
   main > header > div { max-width: 100%; }

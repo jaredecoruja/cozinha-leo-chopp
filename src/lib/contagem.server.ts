@@ -32,23 +32,23 @@ async function chamar(path: string, init?: RequestInit): Promise<unknown> {
 
 type Celula = string | number;
 
-export async function lerFaixas(ranges: string[]): Promise<Celula[][][]> {
+export async function lerFaixas(ranges: string[], spreadsheetId = SPREADSHEET_ID): Promise<Celula[][][]> {
   const qs = ranges
     .map((r) => `ranges=${r.replace(/ /g, "%20").replace(/'/g, "%27")}`)
     .join("&");
   const json = (await chamar(
-    `/spreadsheets/${SPREADSHEET_ID}/values:batchGet?${qs}&valueRenderOption=UNFORMATTED_VALUE`,
+    `/spreadsheets/${spreadsheetId}/values:batchGet?${qs}&valueRenderOption=UNFORMATTED_VALUE`,
   )) as { valueRanges?: { values?: Celula[][] }[] };
   return ranges.map((_, i) => json.valueRanges?.[i]?.values ?? []);
 }
 
-export async function lerFaixa(range: string): Promise<Celula[][]> {
-  const [v] = await lerFaixas([range]);
+export async function lerFaixa(range: string, spreadsheetId = SPREADSHEET_ID): Promise<Celula[][]> {
+  const [v] = await lerFaixas([range], spreadsheetId);
   return v ?? [];
 }
 
-export async function escreverFaixas(dados: { range: string; values: Celula[][] }[]): Promise<void> {
-  await chamar(`/spreadsheets/${SPREADSHEET_ID}/values:batchUpdate`, {
+export async function escreverFaixas(dados: { range: string; values: Celula[][] }[], spreadsheetId = SPREADSHEET_ID): Promise<void> {
+  await chamar(`/spreadsheets/${spreadsheetId}/values:batchUpdate`, {
     method: "POST",
     body: JSON.stringify({ valueInputOption: "USER_ENTERED", data: dados }),
   });
