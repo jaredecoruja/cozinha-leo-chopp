@@ -28,7 +28,7 @@ function Utensilios() {
       <header className="flex items-center gap-3 rounded-lg bg-card px-4 pt-3">
         <KittyAccent />
         <div className="min-w-0">
-          <h1 className="text-2xl font-extrabold">UTENSÍLIOS</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">UTENSÍLIOS</h1>
           <p className="mt-1 text-sm font-semibold text-muted-foreground">
             Última modificação: {app.dados.ultimaModificacao ? formatarDataHora(app.dados.ultimaModificacao) : "ainda não registrada"}
           </p>
@@ -49,7 +49,7 @@ function Utensilios() {
           const conflito = app.conflitos[item.linha];
           return <li key={item.linha} className="rounded-lg border border-border bg-card p-4 shadow-soft">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <label htmlFor={`utensilio-${item.linha}`} className="min-w-0 flex-1 break-words text-lg font-extrabold uppercase leading-snug sm:text-xl">{item.produto.toLocaleUpperCase("pt-BR")}</label>
+              <label htmlFor={`utensilio-${item.linha}`} className="min-w-0 flex-1 break-words text-sm font-semibold uppercase text-foreground">{item.produto.toLocaleUpperCase("pt-BR")}</label>
               <div className="flex shrink-0 items-center gap-2">
                 <Button size="icon" aria-label={`Diminuir ${item.produto}`} onClick={() => app.alterar(item.linha, Math.max(0, item.quantidade - 1))}><Minus /></Button>
                 <input id={`utensilio-${item.linha}`} aria-label={`Quantidade de ${item.produto}`} type="number" inputMode="numeric" min={0} step={1}
