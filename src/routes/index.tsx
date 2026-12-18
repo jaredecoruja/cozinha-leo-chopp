@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ClipboardList, Utensils, ChevronRight, Flame, ChefHat } from "lucide-react";
+import { ClipboardList, Utensils, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { KittyAccent } from "@/components/KittyAccent";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -15,51 +17,19 @@ export const Route = createFileRoute("/")({
 
 function Inicio() {
   return (
-    <main className="inicio-cozinha mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 py-6">
-      <header className="anim-entra flex shrink-0 flex-col items-center gap-1 pt-2 text-center">
-        <div className="vapor relative mb-1 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 ring-1 ring-primary/40">
-          <span /><span /><span />
-          <ChefHat className="h-8 w-8 text-primary" />
-          <Flame className="chama absolute -bottom-2 -right-2 h-6 w-6 text-primary" />
-        </div>
-        <h1 className="titulo-brasa text-3xl font-black tracking-tight sm:text-4xl">
-          COZINHA LEO CHOPP
-        </h1>
-        <p className="text-sm font-semibold text-muted-foreground">
-          Contagem da cozinha, direto do fogão para a planilha
-        </p>
+    <main className="inicio-cozinha mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 py-5">
+      <header className="flex shrink-0 items-center justify-center gap-3 rounded-lg bg-card px-4 pt-3 text-center">
+        <KittyAccent />
+        <h1 className="min-w-0 text-xl font-extrabold sm:text-3xl">COZINHA LEO CHOPP</h1>
       </header>
       <nav aria-label="Contagens" className="grid min-h-0 flex-1 grid-rows-2 gap-4">
-        <Link
-          to="/contagem"
-          className="cartao-cozinha anim-entra anim-entra-1 flex items-center gap-4 rounded-3xl bg-gradient-to-br from-primary to-[oklch(0.52_0.19_38)] px-6 text-primary-foreground shadow-[0_18px_40px_-12px_oklch(0.68_0.19_48/65%)]"
-        >
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-black/20">
-            <ClipboardList className="h-9 w-9" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-2xl font-black sm:text-3xl">CONTAGEM</span>
-            <span className="block text-sm font-bold opacity-80">Insumos e estoque da cozinha</span>
-          </span>
-          <ChevronRight className="h-8 w-8 shrink-0" />
-        </Link>
-        <Link
-          to="/utensilios"
-          className="cartao-cozinha anim-entra anim-entra-2 flex items-center gap-4 rounded-3xl border border-border bg-card/90 px-6 text-card-foreground shadow-[0_18px_40px_-18px_oklch(0_0_0/80%)] backdrop-blur"
-        >
-          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary/15 ring-1 ring-primary/35">
-            <Utensils className="h-9 w-9 text-primary" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-2xl font-black sm:text-3xl">UTENSÍLIOS</span>
-            <span className="block text-sm font-bold text-muted-foreground">Copos, pratos, talheres e torres</span>
-          </span>
-          <ChevronRight className="h-8 w-8 shrink-0 text-primary" />
-        </Link>
+        <Button asChild className="h-full min-h-0 justify-start whitespace-normal rounded-lg border border-primary px-6 text-xl font-extrabold sm:text-2xl">
+          <Link to="/contagem"><ClipboardList className="mr-3" />CONTAGEM<ChevronRight className="ml-auto" /></Link>
+        </Button>
+        <Button asChild variant="secondary" className="h-full min-h-0 justify-start whitespace-normal rounded-lg border border-border bg-card px-6 text-xl font-extrabold text-primary sm:text-2xl">
+          <Link to="/utensilios"><Utensils className="mr-3" />UTENSÍLIOS<ChevronRight className="ml-auto" /></Link>
+        </Button>
       </nav>
-      <p className="anim-entra anim-entra-3 shrink-0 text-center text-xs font-semibold text-muted-foreground">
-        Leo Chopp · Água Fria
-      </p>
     </main>
   );
 }

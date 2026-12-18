@@ -1,17 +1,27 @@
-import kitty from "@/assets/kitty-mascot.asset.json";
-
 export function KittyAccent({ compact = false }: { compact?: boolean }) {
-  return <img src={kitty.url} alt="Gatinha com laço rosa" width={compact ? 40 : 76} height={compact ? 40 : 76} className={compact ? "kitty-accent size-10" : "kitty-accent size-16 shrink-0 sm:size-19"} />;
+  return (
+    <span
+      role="img"
+      aria-label="Esponja chef de cozinha"
+      className={
+        compact
+          ? "bob-accent size-10 text-3xl"
+          : "bob-accent size-16 shrink-0 text-6xl sm:size-19"
+      }
+    >
+      🧽
+    </span>
+  );
 }
 
 export function KittyRibbon() {
   return (
     <div className="kitty-ribbon" aria-hidden="true">
-      <span className="kitty-bow" />
-      <span className="text-xs text-primary">♡</span>
+      <span className="text-xl">🍍</span>
+      <span className="text-xs text-primary">🫧</span>
       <KittyAccent compact />
-      <span className="text-xs text-primary">♡</span>
-      <span className="kitty-bow" />
+      <span className="text-xs text-primary">🫧</span>
+      <span className="text-xl">🍔</span>
     </div>
   );
 }
