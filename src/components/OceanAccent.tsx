@@ -13,7 +13,6 @@ export function OceanRibbon() {
   return (
     <div className="ocean-ribbon" aria-hidden="true">
       <Waves className="size-4" />
-      <span>Fenda do Biquíni</span>
       <span className="text-base leading-none">✦</span>
       <span>Cozinha Leo Chopp</span>
       <Waves className="size-4" />
