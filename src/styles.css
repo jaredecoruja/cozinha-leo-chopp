@@ -215,3 +215,8 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Oculta o selo de marca-d'água do Lovable. */
+#lovable-badge {
+  display: none !important;
+}
