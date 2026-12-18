@@ -1,4 +1,4 @@
-import { KittyAccent } from "@/components/KittyAccent";
+import { OceanAccent } from "@/components/OceanAccent";
 import { ClipboardList, Heart, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -165,7 +165,7 @@ function Contagem() {
       <Link to="/" className="link-voltar mb-4">← Início</Link>
       <header className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <KittyAccent />
+          <OceanAccent />
           <div className="min-w-0">
           <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
             Cozinha Leo Chopp

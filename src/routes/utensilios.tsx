@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Save, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { KittyAccent } from "@/components/KittyAccent";
+import { OceanAccent } from "@/components/OceanAccent";
 import { useUtensilios } from "@/hooks/use-utensilios";
 import { valorCampo, totalUnidades, textoWhatsApp } from "@/lib/utensilios-model";
 import { formatarDataHora } from "@/lib/contagem-model";
@@ -26,7 +26,7 @@ function Utensilios() {
     <main className="mx-auto w-full max-w-2xl px-4 pb-44 pt-5">
       <Link to="/" className="link-voltar mb-4">← Início</Link>
       <header className="flex items-center gap-3 rounded-lg bg-card px-4 pt-3">
-        <KittyAccent />
+        <OceanAccent />
         <div className="min-w-0">
           <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">UTENSÍLIOS</h1>
           <p className="mt-1 text-sm font-semibold text-muted-foreground">
