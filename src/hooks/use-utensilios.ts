@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getUtensilios, salvarUtensilios } from "@/lib/utensilios.functions";
-import { CHAVE_UTENSILIOS, ESPERA_SALVAMENTO, INTERVALO_LEITURA, dadosSchema, alteracaoSchema, encontrarConflitos, type DadosUtensilios, type EdicaoUtensilio, type ConflitoUtensilio } from "@/lib/utensilios-model";
+import { CHAVE_UTENSILIOS, ESPERA_SALVAMENTO, INTERVALO_LEITURA, dadosSchema, alteracaoSchema, encontrarConflitos, ehItemCozinha, type DadosUtensilios, type EdicaoUtensilio, type ConflitoUtensilio } from "@/lib/utensilios-model";
 
 type Estado = {
   dados: DadosUtensilios;
@@ -108,11 +108,12 @@ export function useUtensilios() {
       const raw = localStorage.getItem(CHAVE_UTENSILIOS);
       if (raw) {
         const copia = JSON.parse(raw);
-        const dados = dadosSchema.parse(copia.dados);
+        const dadosBrutos = dadosSchema.parse(copia.dados);
+        const dados = { ...dadosBrutos, itens: dadosBrutos.itens.filter((item) => ehItemCozinha(item.produto)) };
         const edicoes: Record<number, EdicaoUtensilio> = {};
         for (const [linha, edicao] of Object.entries(copia.edicoes ?? {})) {
           const validada = alteracaoSchema.parse({ ...(edicao as object), linha: Number(linha) });
-          edicoes[validada.linha] = validada;
+          if (ehItemCozinha(validada.produto)) edicoes[validada.linha] = validada;
         }
         baseline.current = dados;
         publicar({ ...vazio, dados, edicoes, conflitos: copia.conflitos ?? {}, status: "Cópia recuperada neste aparelho" });
@@ -160,7 +161,7 @@ export function useUtensilios() {
   const itens = estado.dados.itens.map((item) => ({ ...item, quantidade: estado.edicoes[item.linha]?.quantidade ?? item.quantidade }));
   // Show a pending item even if its original sheet row was removed or renamed.
   for (const [linha, edicao] of Object.entries(estado.edicoes)) {
-    if (!itens.some((i) => i.linha === Number(linha))) itens.push({ linha: Number(linha), produto: edicao.produto, quantidade: edicao.quantidade });
+    if (ehItemCozinha(edicao.produto) && !itens.some((i) => i.linha === Number(linha))) itens.push({ linha: Number(linha), produto: edicao.produto, quantidade: edicao.quantidade });
   }
   return { ...estado, itens, alterar, salvar, atualizar, resolver,
     focar: (linha: number) => {

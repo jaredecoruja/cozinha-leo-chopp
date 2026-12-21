@@ -23,11 +23,33 @@ export const dadosSchema = z.object({
   ultimaModificacao: z.string(),
 });
 
+// A planilha é compartilhada com o app do bar; na cozinha só aparecem os itens dela.
+// A linha original de cada item é mantida, então o salvamento continua célula a célula.
+const ITENS_COZINHA = new Set([
+  "GARFOS",
+  "FACAS",
+  "COLHERES",
+  "PRATOS (SOBREMESA)",
+  "PRATOS MEDIOS",
+  "PRATOS GRANDES",
+  "COLHERES PEQUENAS",
+]);
+
+export function ehItemCozinha(produto: string): boolean {
+  const normalizado = produto
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleUpperCase("pt-BR");
+  return ITENS_COZINHA.has(normalizado);
+}
+
 export function lerUtensilios(valores: (string | number)[][]): DadosUtensilios {
   const itens: Utensilio[] = [];
   valores.forEach((celulas, indice) => {
     const produto = String(celulas[0] ?? "").trim();
     if (!produto || produto.toLocaleUpperCase("pt-BR") === "TOTAL") return;
+    if (!ehItemCozinha(produto)) return;
     const quantidade = celulas[1] === "" || celulas[1] === undefined ? 0 : Number(celulas[1]);
     if (!quantidadeSchema.safeParse(quantidade).success) throw new Error(`Quantidade inválida na linha ${indice + 2}: ${produto}. Use um inteiro maior ou igual a zero.`);
     itens.push({ linha: indice + 2, produto, quantidade });
@@ -60,5 +82,5 @@ export function valorCampo(quantidade: number): string { return quantidade === 0
 export function totalUnidades(itens: Utensilio[]): number { return itens.reduce((total, item) => total + item.quantidade, 0); }
 export function textoWhatsApp(itens: Utensilio[], agora = new Date()): string {
   const data = agora.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
-  return `UTENSÍLIOS - CONTAGEM\nData: ${data}\n\n${itens.map((i) => `${i.produto.toLocaleUpperCase("pt-BR")}: ${i.quantidade}`).join("\n")}\n\nTotal de unidades: ${totalUnidades(itens)}`;
+  return `UTENSÍLIOS - CONTAGEM\nData: ${data}\n\n${itens.map((i) => `${i.produto.toLocaleUpperCase("pt-BR")}: ${i.quantidade}`).join("\n")}`;
 }

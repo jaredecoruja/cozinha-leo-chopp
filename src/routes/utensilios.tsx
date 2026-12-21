@@ -3,7 +3,7 @@ import { Minus, Plus, Save, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OceanAccent } from "@/components/OceanAccent";
 import { useUtensilios } from "@/hooks/use-utensilios";
-import { valorCampo, totalUnidades, textoWhatsApp } from "@/lib/utensilios-model";
+import { valorCampo, textoWhatsApp } from "@/lib/utensilios-model";
 import { formatarDataHora } from "@/lib/contagem-model";
 
 export const Route = createFileRoute("/utensilios")({
@@ -20,7 +20,6 @@ export const Route = createFileRoute("/utensilios")({
 
 function Utensilios() {
   const app = useUtensilios();
-  const total = totalUnidades(app.itens);
   const pendentes = Object.keys(app.edicoes).length;
   return (
     <main className="mx-auto w-full max-w-2xl px-4 pb-44 pt-5">
@@ -73,7 +72,6 @@ function Utensilios() {
       </ul>
       <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card px-4 py-3">
         <div className="mx-auto max-w-2xl">
-          <p className="mb-3 text-base font-extrabold">Total de unidades: {total}</p>
           <div className="grid grid-cols-2 gap-3">
             <Button className="h-11" disabled={app.salvando || app.carregando || pendentes === 0} onClick={() => void app.salvar()}><Save />{app.salvando ? "SALVANDO…" : "SALVAR"}</Button>
             <Button asChild variant="secondary" className="h-11" >
