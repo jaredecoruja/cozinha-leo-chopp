@@ -5,7 +5,7 @@ import { Minus, Plus, Save, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OceanAccent } from "@/components/OceanAccent";
 import { useUtensilios } from "@/hooks/use-utensilios";
-import { valorCampo, textoWhatsApp, mesAtualSP, mesValido, type ItemRelatorioPerdas } from "@/lib/utensilios-model";
+import { valorCampo, textoWhatsApp, textoWhatsAppPerdas, mesAtualSP, mesValido, type ItemRelatorioPerdas } from "@/lib/utensilios-model";
 import { getRelatorioPerdas } from "@/lib/utensilios.functions";
 import { formatarDataHora } from "@/lib/contagem-model";
 
@@ -29,6 +29,7 @@ function Utensilios() {
   const [mesInicial, setMesInicial] = useState(() => mesAtualSP());
   const [mesFinal, setMesFinal] = useState(() => mesAtualSP());
   const [relatorio, setRelatorio] = useState<{ itens: ItemRelatorioPerdas[]; total: number } | null>(null);
+  const [periodoRelatorio, setPeriodoRelatorio] = useState<{ inicial: string; final: string } | null>(null);
   const [carregandoPerdas, setCarregandoPerdas] = useState(false);
   const [erroPerdas, setErroPerdas] = useState("");
 
@@ -45,6 +46,7 @@ function Utensilios() {
     setErroPerdas("");
     try {
       setRelatorio(await lerRelatorioPerdas({ data: { mesInicial: inicial, mesFinal: final } }));
+      setPeriodoRelatorio({ inicial, final });
     } catch (erro) {
       setRelatorio(null);
       setErroPerdas(erro instanceof Error ? erro.message : "NÃO FOI POSSÍVEL LER O HISTÓRICO DE PERDAS.");
@@ -73,7 +75,6 @@ function Utensilios() {
         {app.status}
         {pendentes > 0 && <span className="block mt-1 font-semibold">{pendentes} alteração(ões) pendente(s)</span>}
       </div>
-      <Button className="mb-4 h-11 w-full bg-red-600 font-extrabold text-white hover:bg-red-700" onClick={abrirPerdas}>PERDAS</Button>
       {mostrarPerdas && <div className="fixed inset-0 z-30 flex items-start justify-center overflow-y-auto bg-black/50 px-4 py-6" role="dialog" aria-modal="true" aria-label="Relatório de perdas">
         <div className="w-full max-w-2xl rounded-lg border border-border bg-card p-4 shadow-soft">
           <h2 className="text-xl font-extrabold tracking-tight text-foreground">RELATÓRIO DE PERDAS</h2>
@@ -103,7 +104,10 @@ function Utensilios() {
               <span className="text-lg font-extrabold text-foreground">{relatorio.total}</span>
             </li>
           </ul>}
-          <Button variant="secondary" className="mt-4 h-11 w-full" onClick={() => setMostrarPerdas(false)}>FECHAR</Button>
+          {relatorio && periodoRelatorio && !carregandoPerdas ? <Button asChild className="mt-4 h-11 w-full bg-green-600 font-extrabold text-white hover:bg-green-700">
+            <a href={`https://wa.me/?text=${encodeURIComponent(textoWhatsAppPerdas(relatorio, periodoRelatorio.inicial, periodoRelatorio.final))}`} target="_blank" rel="noopener noreferrer" aria-label="Compartilhar relatório de perdas no WhatsApp"><Share2 />WHATSAPP</a>
+          </Button> : <Button className="mt-4 h-11 w-full bg-green-600 font-extrabold text-white hover:bg-green-700" disabled><Share2 />WHATSAPP</Button>}
+          <Button variant="secondary" className="mt-3 h-11 w-full" onClick={() => setMostrarPerdas(false)}>FECHAR</Button>
         </div>
       </div>}
       {app.erro && <div role="alert" className="mb-4 rounded-lg border border-destructive bg-card p-3 text-sm text-destructive">
@@ -141,11 +145,12 @@ function Utensilios() {
       </ul>
       <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card px-4 py-3">
         <div className="mx-auto max-w-2xl">
-          <div className="grid grid-cols-2 gap-3">
-            <Button className="h-11" disabled={app.salvando || app.carregando || pendentes === 0} onClick={() => void app.salvar()}><Save />{app.salvando ? "SALVANDO…" : "SALVAR"}</Button>
-            <Button asChild variant="secondary" className="h-11" >
+          <div className="grid grid-cols-[1fr_1fr_auto] gap-3">
+            <Button className="h-11 px-2" disabled={app.salvando || app.carregando || pendentes === 0} onClick={() => void app.salvar()}><Save />{app.salvando ? "SALVANDO…" : "SALVAR"}</Button>
+            <Button asChild variant="secondary" className="h-11 px-2" >
               <a href={`https://wa.me/?text=${encodeURIComponent(textoWhatsApp(app.itens))}`} target="_blank" rel="noopener noreferrer" aria-label="Compartilhar contagem no WhatsApp"><Share2 />WHATSAPP</a>
             </Button>
+            <Button className="h-11 bg-red-600 px-4 font-extrabold text-white hover:bg-red-700" onClick={abrirPerdas} aria-label="Abrir relatório de perdas">PERDAS</Button>
           </div>
         </div>
       </footer>

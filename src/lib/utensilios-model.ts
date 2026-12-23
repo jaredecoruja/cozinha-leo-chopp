@@ -281,3 +281,23 @@ export function textoWhatsApp(itens: Utensilio[], agora = new Date()): string {
   const data = agora.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
   return `UTENSÍLIOS - CONTAGEM\nData: ${data}\n\n${itens.map((i) => `${i.produto.toLocaleUpperCase("pt-BR")}: ${i.quantidade}`).join("\n")}`;
 }
+
+function mesParaTexto(mes: string): string {
+  const [ano, numero] = mes.split("-");
+  return numero && ano ? `${numero}/${ano}` : mes;
+}
+
+export function textoWhatsAppPerdas(
+  relatorio: { itens: ItemRelatorioPerdas[]; total: number },
+  mesInicial: string,
+  mesFinal: string,
+): string {
+  const periodo = mesInicial === mesFinal
+    ? mesParaTexto(mesInicial)
+    : `${mesParaTexto(mesInicial)} a ${mesParaTexto(mesFinal)}`;
+  const comPerda = relatorio.itens.filter((item) => item.perda > 0);
+  if (comPerda.length === 0) {
+    return `PERDAS\nPeríodo: ${periodo}\n\nNenhuma perda no período.\n\nTOTAL: ${relatorio.total}`;
+  }
+  return `PERDAS\nPeríodo: ${periodo}\n\n${comPerda.map((item) => `${item.produto.toLocaleUpperCase("pt-BR")}: ${item.perda}`).join("\n")}\n\nTOTAL: ${relatorio.total}`;
+}
