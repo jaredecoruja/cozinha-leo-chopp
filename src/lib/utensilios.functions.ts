@@ -10,10 +10,10 @@ export const getUtensilios = createServerFn({ method: "POST" })
   .inputValidator((input: { anterior?: DadosUtensilios }) => z.object({ anterior: dadosSchema.optional() }).parse(input))
   .handler(async ({ data }) => {
     const { lerFaixa, escreverFaixas } = await import("./contagem.server");
-    const atual = lerUtensilios(await lerFaixa(`${ABA_UTENSILIOS}!A2:C1000`, PLANILHA_UTENSILIOS));
+    const atual = lerUtensilios(await lerFaixa(`${ABA_UTENSILIOS}!A2:D1000`, PLANILHA_UTENSILIOS));
     if (detectarAlteracaoExterna(data.anterior, atual)) {
       const agora = new Date();
-      await escreverFaixas([{ range: `${ABA_UTENSILIOS}!C2`, values: [[paraTextoPlanilha(agora)]] }], PLANILHA_UTENSILIOS);
+      await escreverFaixas([{ range: `${ABA_UTENSILIOS}!D2`, values: [[paraTextoPlanilha(agora)]] }], PLANILHA_UTENSILIOS);
       atual.ultimaModificacao = paraIso(paraTextoPlanilha(agora));
     }
     return atual;
@@ -27,7 +27,7 @@ export const salvarUtensilios = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const { lerFaixa, escreverFaixas } = await import("./contagem.server");
-    const atual = lerUtensilios(await lerFaixa(`${ABA_UTENSILIOS}!A2:C1000`, PLANILHA_UTENSILIOS));
+    const atual = lerUtensilios(await lerFaixa(`${ABA_UTENSILIOS}!A2:D1000`, PLANILHA_UTENSILIOS));
     const conflitos: number[] = [];
     const salvas: number[] = [];
     const escritas: { range: string; values: (string | number)[][] }[] = [];
@@ -42,7 +42,7 @@ export const salvarUtensilios = createServerFn({ method: "POST" })
     }
     if (escritas.length) {
       const agora = new Date();
-      escritas.push({ range: `${ABA_UTENSILIOS}!C2`, values: [[paraTextoPlanilha(agora)]] });
+      escritas.push({ range: `${ABA_UTENSILIOS}!D2`, values: [[paraTextoPlanilha(agora)]] });
       await escreverFaixas(escritas, PLANILHA_UTENSILIOS);
       atual.ultimaModificacao = paraIso(paraTextoPlanilha(agora));
     }

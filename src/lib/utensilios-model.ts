@@ -54,7 +54,12 @@ export function lerUtensilios(valores: (string | number)[][]): DadosUtensilios {
     if (!quantidadeSchema.safeParse(quantidade).success) throw new Error(`Quantidade inválida na linha ${indice + 2}: ${produto}. Use um inteiro maior ou igual a zero.`);
     itens.push({ linha: indice + 2, produto, quantidade });
   });
-  return { itens, ultimaModificacao: paraIso(valores[0]?.[2]) };
+  // Última modificação fica em D2 (coluna C é PERDAS); C2 antigo só como
+  // transição se ainda tiver uma data.
+  const celulaD2 = valores[0]?.[3];
+  const celulaC2 = valores[0]?.[2];
+  const fallbackC2 = typeof celulaC2 === "string" && /\d{1,2}\/\d{1,2}\/\d{4}/.test(celulaC2) ? celulaC2 : undefined;
+  return { itens, ultimaModificacao: paraIso(celulaD2 || fallbackC2) };
 }
 
 export function detectarAlteracaoExterna(anterior: DadosUtensilios | undefined, atual: DadosUtensilios): boolean {
