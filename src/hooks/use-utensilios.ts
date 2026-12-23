@@ -26,6 +26,9 @@ export function useUtensilios() {
   const focada = useRef<number | null>(null);
   const focoValor = useRef<EdicaoUtensilio | null>(null);
   const proximaLeitura = useRef(0);
+  // Primeira leitura só estabelece a baseline: não registra perda de
+  // alteração externa detectada nela.
+  const primeiraCarga = useRef(true);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const salvarRef = useRef<() => Promise<void>>(async () => {});
 
@@ -49,7 +52,8 @@ export function useUtensilios() {
     ocupado.current = true;
     try {
       const antes = baseline.current;
-      const dados = await ler({ data: antes ? { anterior: antes } : {} });
+      const dados = await ler({ data: { ...(antes ? { anterior: antes } : {}), primeiraCarga: primeiraCarga.current } });
+      primeiraCarga.current = false;
       const atual = ref.current;
       const novos = encontrarConflitos(dados, atual.edicoes, focada.current, antes);
       const edicoes = { ...atual.edicoes };

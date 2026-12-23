@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { Minus, Plus, Save, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OceanAccent } from "@/components/OceanAccent";
 import { useUtensilios } from "@/hooks/use-utensilios";
-import { valorCampo, textoWhatsApp } from "@/lib/utensilios-model";
+import { valorCampo, textoWhatsApp, mesAtualSP, mesValido, type ItemRelatorioPerdas } from "@/lib/utensilios-model";
+import { getRelatorioPerdas } from "@/lib/utensilios.functions";
 import { formatarDataHora } from "@/lib/contagem-model";
 
 export const Route = createFileRoute("/utensilios")({
@@ -21,6 +24,39 @@ export const Route = createFileRoute("/utensilios")({
 function Utensilios() {
   const app = useUtensilios();
   const pendentes = Object.keys(app.edicoes).length;
+  const lerRelatorioPerdas = useServerFn(getRelatorioPerdas);
+  const [mostrarPerdas, setMostrarPerdas] = useState(false);
+  const [mesInicial, setMesInicial] = useState(() => mesAtualSP());
+  const [mesFinal, setMesFinal] = useState(() => mesAtualSP());
+  const [relatorio, setRelatorio] = useState<{ itens: ItemRelatorioPerdas[]; total: number } | null>(null);
+  const [carregandoPerdas, setCarregandoPerdas] = useState(false);
+  const [erroPerdas, setErroPerdas] = useState("");
+
+  const consultarPerdas = async (inicial: string, final: string) => {
+    if (!mesValido(inicial) || !mesValido(final)) {
+      setErroPerdas("INFORME OS MESES INICIAL E FINAL.");
+      return;
+    }
+    if (inicial > final) {
+      setErroPerdas("O MÊS INICIAL NÃO PODE SER DEPOIS DO MÊS FINAL.");
+      return;
+    }
+    setCarregandoPerdas(true);
+    setErroPerdas("");
+    try {
+      setRelatorio(await lerRelatorioPerdas({ data: { mesInicial: inicial, mesFinal: final } }));
+    } catch (erro) {
+      setRelatorio(null);
+      setErroPerdas(erro instanceof Error ? erro.message : "NÃO FOI POSSÍVEL LER O HISTÓRICO DE PERDAS.");
+    } finally {
+      setCarregandoPerdas(false);
+    }
+  };
+
+  const abrirPerdas = () => {
+    setMostrarPerdas(true);
+    void consultarPerdas(mesInicial, mesFinal);
+  };
   return (
     <main className="mx-auto w-full max-w-2xl px-4 pb-44 pt-5">
       <Link to="/" className="link-voltar mb-4">← Início</Link>
@@ -37,6 +73,39 @@ function Utensilios() {
         {app.status}
         {pendentes > 0 && <span className="block mt-1 font-semibold">{pendentes} alteração(ões) pendente(s)</span>}
       </div>
+      <Button className="mb-4 h-11 w-full bg-red-600 font-extrabold text-white hover:bg-red-700" onClick={abrirPerdas}>PERDAS</Button>
+      {mostrarPerdas && <div className="fixed inset-0 z-30 flex items-start justify-center overflow-y-auto bg-black/50 px-4 py-6" role="dialog" aria-modal="true" aria-label="Relatório de perdas">
+        <div className="w-full max-w-2xl rounded-lg border border-border bg-card p-4 shadow-soft">
+          <h2 className="text-xl font-extrabold tracking-tight text-foreground">RELATÓRIO DE PERDAS</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <label className="text-sm font-semibold uppercase text-foreground">
+              MÊS INICIAL
+              <input type="month" value={mesInicial} onChange={(e) => setMesInicial(e.target.value)}
+                className="mt-1 h-11 w-full rounded-lg border border-input bg-secondary px-2 text-base font-bold text-foreground outline-none focus:ring-2 focus:ring-ring" />
+            </label>
+            <label className="text-sm font-semibold uppercase text-foreground">
+              MÊS FINAL
+              <input type="month" value={mesFinal} onChange={(e) => setMesFinal(e.target.value)}
+                className="mt-1 h-11 w-full rounded-lg border border-input bg-secondary px-2 text-base font-bold text-foreground outline-none focus:ring-2 focus:ring-ring" />
+            </label>
+          </div>
+          <Button className="mt-3 h-11 w-full" disabled={carregandoPerdas} onClick={() => void consultarPerdas(mesInicial, mesFinal)}>
+            {carregandoPerdas ? "CONSULTANDO…" : "CONSULTAR"}
+          </Button>
+          {erroPerdas && <p role="alert" className="mt-3 rounded-lg bg-secondary p-3 text-sm font-semibold text-destructive">{erroPerdas}</p>}
+          {relatorio && <ul className="mt-4 space-y-2">
+            {relatorio.itens.map((item) => <li key={item.linha} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3">
+              <span className="min-w-0 break-words text-sm font-semibold uppercase text-foreground">{item.produto.toLocaleUpperCase("pt-BR")}</span>
+              <span className="shrink-0 text-lg font-extrabold text-foreground">{item.perda}</span>
+            </li>)}
+            <li className="flex items-center justify-between gap-3 rounded-lg border border-border bg-secondary p-3">
+              <span className="text-sm font-extrabold uppercase text-foreground">TOTAL</span>
+              <span className="text-lg font-extrabold text-foreground">{relatorio.total}</span>
+            </li>
+          </ul>}
+          <Button variant="secondary" className="mt-4 h-11 w-full" onClick={() => setMostrarPerdas(false)}>FECHAR</Button>
+        </div>
+      </div>}
       {app.erro && <div role="alert" className="mb-4 rounded-lg border border-destructive bg-card p-3 text-sm text-destructive">
         <p>{app.erro}</p>
         <Button variant="outline" className="mt-2" onClick={() => void app.atualizar(true)}>Tentar novamente</Button>

@@ -54,9 +54,10 @@ export async function escreverFaixas(dados: { range: string; values: Celula[][] 
   });
 }
 
-export async function acrescentarLinha(range: string, linha: Celula[]): Promise<void> {
+export async function acrescentarLinha(range: string, linha: Celula[], spreadsheetId = SPREADSHEET_ID): Promise<void> {
+  const faixa = range.replace(/ /g, "%20").replace(/'/g, "%27");
   await chamar(
-    `/spreadsheets/${SPREADSHEET_ID}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+    `/spreadsheets/${spreadsheetId}/values/${faixa}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
     { method: "POST", body: JSON.stringify({ values: [linha] }) },
   );
 }
